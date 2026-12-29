@@ -3,6 +3,9 @@
 Where a change belongs, and which rules hold for the code, is in
 [the architecture](https://github.com/GTKintosh/gtkintosh/blob/main/docs/architecture.md).
 
+The desktop, its documents and the project are not public yet. Until then the links to them open only
+for members of the organization.
+
 ## A change
 
 1. It starts from an issue. The
