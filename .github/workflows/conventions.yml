@@ -1,0 +1,28 @@
+# The check of pull request titles, called as a job by the ci.yml of each repository.
+name: conventions
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      # The title becomes the subject of the squashed commit. GitHub appends
+      # " (#123)", so the limit is 65 and not 72.
+      - name: Check the title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          status=0
+          fail() { echo "::error::$1"; status=1; }
+          (( ${#TITLE} <= 65 )) || fail "The title has ${#TITLE} characters; the limit is 65."
+          [[ "$TITLE" =~ ^[A-Z] ]] || fail "Begin the title with a capital letter."
+          [[ "$TITLE" != *. ]] || fail "Leave out the period at the end of the title."
+          prefix='^[a-zA-Z]+(\([^)]*\))?!?: '
+          [[ ! "$TITLE" =~ $prefix ]] || fail "Leave out prefixes such as 'feat:'."
+          exit "$status"
