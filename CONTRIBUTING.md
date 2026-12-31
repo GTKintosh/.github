@@ -1,10 +1,12 @@
 # Contributing
 
-Where a change belongs, and which rules hold for the code, is in
-[the architecture](https://github.com/GTKintosh/gtkintosh/blob/main/docs/architecture.md).
+Which repository holds what is on [the page of the organization](https://github.com/GTKintosh).
+Which rules hold for the code is in
+[the architecture](https://github.com/GTKintosh/gtkintosh/blob/main/docs/architecture.md), and for
+the apps also in [their own rules](https://github.com/GTKintosh/apps/blob/main/docs/README.md).
 
-The desktop, its documents and the project are not public yet. Until then the links to them open only
-for members of the organization.
+Only the repository `.github` is public yet. Until the others and the project are, the links to them
+open only for members of the organization.
 
 ## A change
 
@@ -17,15 +19,29 @@ for members of the organization.
 
 What is not finished goes to `main` switched off, not onto a long branch.
 
-GitHub writes the mail address of your account into the commits that it makes when it merges. Turn on
-"Keep my email addresses private" in the settings of your account if you do not want that.
+GitHub writes the mail address of your account into the commits that it makes when it merges. Turn
+on "Keep my email addresses private" in the settings of your account if you do not want that.
+
+## A change to the library or the tools
+
+`libgtkintosh` and `gtkintosh-tools` have releases, and the other repositories name in
+`dependencies.lock` the ones they are built with. So the change is merged and released there first.
+Then each repository that wants it raises its line, in a pull request of its own
+([how](https://github.com/GTKintosh/gtkintosh-tools/blob/main/README.md#with-which-version)).
+
+To try both together before that, name the checkouts in front of a build or a test:
+
+```bash
+TOOLS=../gtkintosh-tools LIBRARY=../libgtkintosh ./build.sh
+```
 
 ## An issue
 
-It says why, and under "Done when" what can be checked. It has a type (Bug, Feature or Task), a
-milestone, and the labels of the parts it touches; the project adds priority and size. What takes
-more than about a week gets issues below it. What the README of the project says about the fields
-holds for all repositories.
+It is in the repository whose code will change; one that turns out to belong elsewhere is
+transferred. It says why, and under "Done when" what can be checked. It has a type (Bug, Feature or
+Task), a milestone, and the labels of the parts it touches; the project adds priority and size. What
+takes more than about a week gets issues below it. What the README of the project says about the
+fields holds for all repositories.
 
 ## Title and message
 
