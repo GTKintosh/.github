@@ -14,7 +14,10 @@ open only for members of the organization.
    [project](https://github.com/orgs/GTKintosh/projects/1) says what comes next: take one that is
    *Ready*, of the nearest milestone, with the highest priority.
 2. Branch from `main`, one purpose for each branch, merged within a few days.
-3. Run `just lint` and the tests of the parts you touched. CI runs the same recipes.
+3. Run `just lint` and `just test`. Where a repository has several parts,
+   `just test --changed origin/main` tries only those that your change touches. CI runs the same
+   recipes. Tests that need a screen are not among them: run those of the parts you touched, as the
+   README of each part says.
 4. Open a pull request. Merge with squash when CI is green.
 
 What is not finished goes to `main` switched off, not onto a long branch.
