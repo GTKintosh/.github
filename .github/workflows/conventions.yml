@@ -9,7 +9,8 @@ permissions:
 
 jobs:
   title:
-    if: github.event_name == 'pull_request'
+    # Dependabot writes its own titles, longer than 65 at times. Whoever merges gives a shorter one.
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       # The title becomes the subject of the squashed commit. GitHub appends

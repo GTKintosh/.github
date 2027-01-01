@@ -35,6 +35,19 @@ To try both together before that, name the checkouts in front of a build or a te
 TOOLS=../gtkintosh-tools LIBRARY=../libgtkintosh ./build.sh
 ```
 
+## The actions of the workflows
+
+A workflow names an action by its commit, with the version behind it, for whoever owns the action
+can let a tag such as `v7` mean something else tomorrow:
+
+```yaml
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+```
+
+Once a month Dependabot looks for newer ones, and opens one pull request in each repository that has
+any. Read what is new in them before you merge it, and shorten the title. Our own
+`conventions.yml` is called from `main`, so that a rule holds everywhere at once.
+
 ## An issue
 
 It is in the repository whose code will change; one that turns out to belong elsewhere is

@@ -1,0 +1,12 @@
+# Once a month Dependabot looks for newer releases of the actions that the workflows name by their
+# commit, and offers all of them in one pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    labels: []
